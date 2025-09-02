@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ناكل ايه؟ | اقتراح وصفات الطعام اليومية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&display=swap">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #D4AF37;
+            --accent-color: #FFD700;
+            --text-color: #ffffff;
+            --light-gray: #333333;
+            --dark-gray: #1a1a1a;
+            --success-color: #4CAF50;
+            --warning-color: #FFC107;
+            --error-color: #F44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1480&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            
+            min-height: 100vh;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.67);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: min(90vw, 1200px);
+            margin: 0 auto;
+            padding: clamp(10px, 2vw, 20px);
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(10px, 2vw, 20px) 0;
+            border-bottom: 1px solid var(--secondary-color);
+            margin-bottom: clamp(20px, 3vw, 30px);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: clamp(5px, 1vw, 10px);
+            margin-bottom: 10px; /* مسافة قبل بداية الصفحة */
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .logo h1 {
+            font-size: clamp(1.4rem, 3vw, 1.5rem);
+            font-weight: 1000;
+            color: var(--secondary-color); /* استبدال التدرج بلون عادي لتجنب مشاكل التوافق */
+            direction: rtl;
+            unicode-bidi: embed;
+            padding-right: 10px; /* مسافة قبل النص "نأكل إيه؟" */
+        }
+        
+        /* القائمة المحسنة */
+        nav {
+            background-color: rgba(26, 26, 26, 0.9);
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--secondary-color);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+        
+        nav li {
+            position: relative;
+        }
+        
+        nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.1s ease;
+            border-radius: 50%;
+            background-color: rgba(51, 51, 51, 0.5);
+            border: 2px solid rgb(255, 196, 0);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a i {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            transition: all 0.1s ease;
+        }
+        
+        nav a:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgb(255, 196, 0);
+            border-color: var(--secondary-color);
+        }
+        
+        nav a:hover i {
+            transform: scale(1.2);
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.1s;
+        }
+        
+       
+        
+        nav a.active {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* تأثيرات النص */
+        nav a span {
+            position: absolute;
+            bottom: -25px;
+            opacity: 0;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.1s ease;
+        }
+        
+        nav a:hover span {
+            bottom: 15px;
+            opacity: 1;
+        }
+        
+        /* تأثير الإشعاع عند النقر */
+        nav a:active {
+            transform: translateY(-3px) scale(0.95);
+        }
+        
+        nav a:active::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: ripple 0.1s linear;
+        }
+        
+        @keyframes ripple {
+            0% {
+                width: 5px;
+                height: 5px;
+                opacity: 1;
+            }
+            100% {
+                width: 150px;
+                height: 150px;
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 8px 15px;
+                border-radius: 30px;
+            }
+            
+            nav a {
+                width: 60px;
+                height: 60px;
+            }
+            
+            nav a i {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav {
+                width: 95%;
+                padding: 5px 10px;
+                border-radius: 25px;
+            }
+            
+            nav ul {
+                justify-content: space-between;
+            }
+            
+            nav a {
+                width: 50px;
+                height: 50px;
+            }
+            
+            nav a i {
+                font-size: 1.3rem;
+                margin-bottom: 0;
+            }
+            
+            nav a span {
+                display: none;
+            }
+        }
+        
+        .main-title {
+            text-align: center;
+            margin-bottom: clamp(20px, 4vw, 40px);
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .main-title h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: clamp(10px, 2vw, 15px);
+            color: var(--secondary-color);
+        }
+        
+        .main-title p {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: #ccc;
+            max-width: min(90%, 700px);
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .search-section {
+            background-color: rgba(26, 26, 26, 0.8);
+            border-radius: clamp(5px, 1.5vw, 10px);
+            padding: clamp(15px, 3vw, 30px);
+            margin-bottom: clamp(20px, 4vw, 40px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--light-gray);
+            animation: slideUp 1s ease;
+        }
+        
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: clamp(10px, 2vw, 20px);
+            flex-wrap: wrap;
+            gap: clamp(10px, 2vw, 15px);
+        }
+        
+        .search-header h3 {
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            color: var(--secondary-color);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: clamp(5px, 1vw, 10px);
+        }
+        
+        .tab-btn {
+            padding: clamp(6px, 1.5vw, 8px) clamp(15px, 3vw, 20px);
+            background-color: var(--light-gray);
+            border: none;
+            border-radius: clamp(15px, 3vw, 30px);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .tab-btn.active {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .tab-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: clamp(5px, 1vw, 10px);
+            margin-bottom: clamp(10px, 2vw, 20px);
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            flex: 1;
+            min-width: clamp(150px, 30vw, 200px);
+            padding: clamp(8px, 1.5vw, 12px) clamp(15px, 2.5vw, 20px);
+            border-radius: clamp(15px, 3vw, 30px);
+            border: 1px solid var(--light-gray);
+            background-color: var(--dark-gray);
+            color: var(--text-color);
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+        }
+        
+        .search-btn {
+            padding: clamp(8px, 1.5vw, 12px) clamp(20px, 3.5vw, 30px);
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: clamp(15px, 3vw, 30px);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: clamp(5px, 1vw, 8px);
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .search-btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        .selected-ingredients {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(5px, 1vw, 10px);
+            margin-bottom: clamp(10px, 2vw, 20px);
+        }
+        
+        .ingredient-tag {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: clamp(6px, 1.2vw, 8px) clamp(10px, 2vw, 15px);
+            border-radius: clamp(15px, 3vw, 30px);
+            display: flex;
+            align-items: center;
+            gap: clamp(5px, 1vw, 8px);
+            font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+            font-weight: 500;
+        }
+        
+        .remove-ingredient {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: clamp(0.6rem, 1vw, 0.8rem);
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: clamp(8px, 1.5vw, 15px);
+            flex-wrap: wrap;
+            margin-bottom: clamp(10px, 2vw, 20px);
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: clamp(150px, 30vw, 200px);
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: clamp(5px, 1vw, 8px);
+            color: var(--secondary-color);
+            font-weight: 500;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .filter-select {
+            width: 100%;
+            padding: clamp(6px, 1.2vw, 10px) clamp(10px, 2vw, 15px);
+            border-radius: clamp(3px, 1vw, 5px);
+            border: 1px solid var(--light-gray);
+            background-color: var(--dark-gray);
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .recipes-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(clamp(250px, 30vw, 300px), 1fr));
+            gap: clamp(15px, 3vw, 30px);
+            margin-bottom: clamp(20px, 4vw, 40px);
+        }
+        
+        .recipe-card {
+            background-color: rgba(26, 26, 26, 0.8);
+            border-radius: clamp(5px, 1.5vw, 10px);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-gray);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--secondary-color);
+        }
+        
+        .recipe-img {
+            width: 100%;
+            height: clamp(150px, 25vw, 200px);
+            object-fit: cover;
+        }
+        
+        .recipe-content {
+            padding: clamp(10px, 2vw, 20px);
+        }
+        
+        .recipe-title {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            margin-bottom: clamp(5px, 1vw, 10px);
+            color: var(--secondary-color);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .recipe-meta {
+            display: flex;
+            gap: clamp(8px, 1.5vw, 15px);
+            margin-bottom: clamp(8px, 1.5vw, 15px);
+            color: #aaa;
+            font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+        }
+        
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: clamp(3px, 0.5vw, 5px);
+        }
+        
+        .recipe-desc {
+            color: #ccc;
+            margin-bottom: clamp(10px, 2vw, 20px);
+            line-height: 1.5;
+            font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+        }
+        
+        .recipe-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: clamp(5px, 1vw, 10px);
+        }
+        
+        .action-btn {
+            padding: clamp(6px, 1.2vw, 8px) clamp(10px, 2vw, 15px);
+            border-radius: clamp(3px, 1vw, 5px);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: clamp(5px, 1vw, 8px);
+            font-weight: 500;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .view-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .view-btn:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .fav-btn {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .fav-btn:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .fav-btn.favorited {
+            background-color: var(--warning-color);
+            color: var(--primary-color);
+            border-color: var(--warning-color);
+        }
+        
+        .share-btn {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .share-btn:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .recipe-details {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(100%, 600px);
+            height: 100vh;
+            background-color: var(--dark-gray);
+            z-index: 1000;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+            border-left: 1px solid var(--light-gray);
+        }
+        
+        .recipe-details.active {
+            transform: translateX(0);
+        }
+        
+        .details-header {
+            position: relative;
+        }
+        
+        .details-img {
+            width: 100%;
+            height: clamp(200px, 40vw, 300px);
+            object-fit: cover;
+        }
+        
+        .close-details {
+            position: absolute;
+            top: clamp(10px, 2vw, 20px);
+            left: clamp(10px, 2vw, 20px);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: var(--text-color);
+            border: none;
+            width: clamp(30px, 5vw, 40px);
+            height: clamp(30px, 5vw, 40px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            transition: all 0.3s ease;
+        }
+        
+        .close-details:hover {
+            background-color: var(--error-color);
+            transform: rotate(90deg);
+        }
+        
+        .details-content {
+            padding: clamp(15px, 3vw, 30px);
+        }
+        
+        .details-title {
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            margin-bottom: clamp(10px, 2vw, 15px);
+            color: var(--secondary-color);
+        }
+        
+        .details-meta {
+            display: flex;
+            gap: clamp(10px, 2vw, 20px);
+            margin-bottom: clamp(10px, 2vw, 20px);
+            color: #aaa;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .details-section {
+            margin-bottom: clamp(15px, 3vw, 30px);
+        }
+        
+        .section-title {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            margin-bottom: clamp(10px, 2vw, 15px);
+            color: var(--secondary-color);
+            padding-bottom: clamp(3px, 0.5vw, 5px);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .ingredients-list, .steps-list {
+            list-style-type: none;
+        }
+        
+        .ingredients-list li, .steps-list li {
+            margin-bottom: clamp(5px, 1vw, 10px);
+            padding-right: clamp(10px, 2vw, 15px);
+            position: relative;
+            line-height: 1.5;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .ingredients-list li::before {
+            content: '•';
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: clamp(5px, 1vw, 8px);
+        }
+        
+        .steps-list {
+            counter-reset: step-counter;
+        }
+        
+        .steps-list li {
+            counter-increment: step-counter;
+            margin-bottom: clamp(8px, 1.5vw, 15px);
+        }
+        
+        .steps-list li::before {
+            content: counter(step-counter);
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: clamp(2px, 0.5vw, 3px) clamp(6px, 1vw, 8px);
+            border-radius: 50%;
+            margin-right: clamp(5px, 1vw, 10px);
+            font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+        }
+        
+        .details-actions {
+            display: flex;
+            gap: clamp(8px, 1.5vw, 15px);
+            margin-top: clamp(15px, 3vw, 30px);
+        }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: clamp(100px, 20vw, 200px);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--secondary-color);
+        }
+        
+        .spinner {
+            width: clamp(30px, 5vw, 40px);
+            height: clamp(30px, 5vw, 40px);
+            border: 4px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--secondary-color);
+            animation: spin 1s ease-in-out infinite;
+            margin-left: clamp(10px, 2vw, 15px);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: clamp(30px, 5vw, 50px) clamp(10px, 2vw, 20px);
+            grid-column: 1 / -1;
+        }
+        
+        .no-results i {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--secondary-color);
+            margin-bottom: clamp(10px, 2vw, 20px);
+        }
+        
+        .no-results h3 {
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+        
+        .no-results p {
+            color: #aaa;
+            max-width: min(90%, 500px);
+            margin: 0 auto clamp(10px, 2vw, 20px);
+            line-height: 1.6;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .try-again-btn {
+            padding: clamp(8px, 1.5vw, 12px) clamp(20px, 3.5vw, 30px);
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: clamp(15px, 3vw, 30px);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .try-again-btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            text-align: center;
+            padding: clamp(15px, 3vw, 30px) 0;
+            border-top: 1px solid var(--light-gray);
+            margin-top: clamp(30px, 5vw, 50px);
+            color: #aaa;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 2vw, 20px);
+            margin: clamp(10px, 2vw, 20px) 0;
+        }
+        
+        .social-links a {
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            width: clamp(30px, 5vw, 40px);
+            height: clamp(30px, 5vw, 40px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+        }
+        
+        /* Additional Pages Styling */
+        .page-section {
+            background-color: rgba(26, 26, 26, 0.8);
+            border-radius: clamp(5px, 1.5vw, 10px);
+            padding: clamp(15px, 3vw, 30px);
+            margin-bottom: clamp(20px, 4vw, 40px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--light-gray);
+            animation: slideUp 1s ease;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(8px, 1.5vw, 15px);
+            max-width: min(90%, 600px);
+            margin: 0 auto;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            padding: clamp(8px, 1.5vw, 12px);
+            border-radius: clamp(3px, 1vw, 5px);
+            border: 1px solid var(--light-gray);
+            background-color: var(--dark-gray);
+            color: var(--text-color);
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .contact-form button {
+            padding: clamp(8px, 1.5vw, 12px);
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: clamp(3px, 1vw, 5px);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+        
+        .contact-form button:hover {
+            background-color: var(--accent-color);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 1024px) {
+            .container {
+                max-width: 95vw;
+            }
+            
+            nav {
+                padding: clamp(5px, 1vw, 8px) clamp(8px, 1.5vw, 12px);
+                border-radius: clamp(15px, 3vw, 30px);
+            }
+            
+            nav ul {
+                gap: clamp(6px, 1.5vw, 10px);
+            }
+            
+            nav a {
+                width: clamp(65px, 9vw, 75px);
+                height: clamp(65px, 9vw, 75px);
+            }
+            
+            nav a i {
+                font-size: clamp(1.4rem, 2.5vw, 1.6rem);
+            }
+            
+            .search-section {
+                padding: clamp(10px, 2vw, 20px);
+            }
+            
+            .recipes-section {
+                grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 25vw, 250px), 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: clamp(8px, 2vw, 15px);
+                align-items: center;
+            }
+            
+            nav {
+                width: min(95%, 400px);
+                padding: clamp(4px, 1vw, 6px) clamp(6px, 1.2vw, 10px);
+                border-radius: clamp(12px, 2.5vw, 25px);
+            }
+            
+            nav ul {
+                gap: clamp(5px, 1vw, 8px);
+                justify-content: space-evenly;
+            }
+            
+            nav a {
+                width: clamp(60px, 8vw, 70px);
+                height: clamp(60px, 8vw, 70px);
+            }
+            
+            nav a i {
+                font-size: clamp(1.3rem, 2vw, 1.5rem);
+                margin-bottom: 0;
+            }
+            
+            nav a span {
+                display: none;
+            }
+            
+            .main-title h2 {
+                font-size: clamp(1.6rem, 3.5vw, 2rem);
+            }
+            
+            .search-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tabs {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                text-align: center;
+                padding: clamp(5px, 1vw, 7px) clamp(10px, 2vw, 15px);
+            }
+            
+            .search-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-input, .search-btn {
+                width: 100%;
+            }
+            
+            .recipe-card {
+                max-width: 100%;
+            }
+            
+            .recipe-details {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            }
+            
+            nav {
+                width: 100%;
+                padding: clamp(3px, 0.8vw, 5px) clamp(5px, 1vw, 8px);
+                border-radius: clamp(10px, 2vw, 20px);
+            }
+            
+            nav ul {
+                gap: clamp(4px, 0.8vw, 6px);
+            }
+            
+            nav a {
+                width: clamp(55px, 7vw, 65px);
+                height: clamp(55px, 7vw, 65px);
+                border-width: 1px;
+            }
+            
+            nav a i {
+                font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+            }
+            
+            .main-title h2 {
+                font-size: clamp(1.4rem, 3vw, 1.8rem);
+            }
+            
+            .filter-group {
+                min-width: 100%;
+            }
+            
+            .recipes-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .recipe-actions {
+                flex-direction: column;
+                gap: clamp(5px, 1vw, 10px);
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .details-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            nav {
+                padding: clamp(2px, 0.5vw, 4px) clamp(4px, 0.8vw, 6px);
+                border-radius: clamp(8px, 1.5vw, 15px);
+            }
+            
+            nav ul {
+                gap: clamp(3px, 0.5vw, 5px);
+            }
+            
+            nav a {
+                width: clamp(50px, 6vw, 60px);
+                height: clamp(50px, 6vw, 60px);
+            }
+            
+            nav a i {
+                font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+            }
+            
+            .search-input, .search-btn, .tab-btn, .action-btn, .try-again-btn, .contact-form button {
+                padding: clamp(6px, 1vw, 8px) clamp(10px, 2vw, 15px);
+                font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+            }
+        }
+
+        .about-section {
+        background-color: rgba(26, 26, 26, 0.9);
+        border-radius: clamp(5px, 1.5vw, 10px);
+        padding: clamp(20px, 4vw, 40px);
+        margin-bottom: clamp(20px, 4vw, 40px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--light-gray);
+        animation: slideUp 1s ease;
+        color: var(--text-color);
+        line-height: 1.8;
+    }
+
+    .about-section h2 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        color: var(--secondary-color);
+        margin-bottom: clamp(15px, 2.5vw, 25px);
+        text-align: center;
+        background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .about-section h3 {
+        font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+        color: var(--secondary-color);
+        margin: clamp(15px, 2vw, 20px) 0 clamp(10px, 1.5vw, 15px);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .about-section p {
+        font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+        margin-bottom: clamp(10px, 1.5vw, 15px);
+        color: #ccc;
+    }
+
+    .about-section ul {
+        list-style: none;
+        margin-bottom: clamp(15px, 2vw, 20px);
+        padding-right: clamp(10px, 2vw, 20px);
+    }
+
+    .about-section ul li {
+        font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+        margin-bottom: clamp(8px, 1.2vw, 12px);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-color);
+    }
+
+    .about-section ul li::before {
+        content: '★';
+        color: var(--secondary-color);
+        font-size: 1.2rem;
+    }
+
+    .about-section .highlight {
+        color: var(--accent-color);
+        font-weight: 700;
+    }
+
+    .about-section .call-to-action {
+        text-align: center;
+        margin-top: clamp(20px, 3vw, 30px);
+    }
+
+    .about-section .cta-btn {
+        padding: clamp(10px, 1.5vw, 14px) clamp(20px, 3vw, 30px);
+        background-color: var(--secondary-color);
+        color: var(--primary-color);
+        border: none;
+        border-radius: clamp(15px, 3vw, 30px);
+        cursor: pointer;
+        font-weight: 700;
+        font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .about-section .cta-btn:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    @media (max-width: 768px) {
+        .about-section {
+            padding: clamp(15px, 3vw, 30px);
+        }
+
+        .about-section h2 {
+            font-size: clamp(1.6rem, 3.5vw, 2rem);
+        }
+
+        .about-section h3 {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+        }
+
+        .about-section p, .about-section ul li {
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .about-section {
+            padding: clamp(10px, 2vw, 20px);
+        }
+
+        .about-section .cta-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+
+
+    .whatsapp-contact {
+        text-align: center;
+        margin-top: clamp(20px, 3vw, 30px);
+    }
+
+    .whatsapp-contact p {
+        font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+        color: #ccc;
+        margin-bottom: clamp(10px, 2vw, 15px);
+        line-height: 1.6;
+    }
+
+    .whatsapp-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(5px, 1vw, 8px);
+        padding: clamp(8px, 1.5vw, 12px) clamp(20px, 3.5vw, 30px);
+        background-color: #25D366;
+        color: #fff;
+        border: none;
+        border-radius: clamp(15px, 3vw, 30px);
+        cursor: pointer;
+        font-weight: 700;
+        font-size: clamp(0.8rem, 1.5vw, 1rem);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .whatsapp-btn:hover {
+        background-color: #20b854;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+    }
+
+    .whatsapp-btn i {
+        font-size: clamp(1rem, 1.8vw, 1.2rem);
+    }
+
+    @media (max-width: 768px) {
+        .whatsapp-contact {
+            margin-top: clamp(15px, 2.5vw, 20px);
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .whatsapp-contact p {
+            font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+        }
+
+        .whatsapp-btn {
+            padding: clamp(6px, 1.2vw, 10px) clamp(15px, 3vw, 25px);
+        }
+    }
+
+
+    .social-links {
+        display: flex;
+        justify-content: center;
+        gap: clamp(10px, 2vw, 20px);
+        margin: clamp(10px, 2vw, 20px) 0;
+    }
+    
+    .social-links a {
+        color: var(--text-color);
+        background-color: var(--light-gray);
+        width: clamp(30px, 5vw, 40px);
+        height: clamp(30px, 5vw, 40px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .social-links a:hover {
+        background-color: var(--secondary-color);
+        color: var(--primary-color);
+        transform: translateY(-3px);
+    }
+    
+    .social-links a.whatsapp-link:hover {
+        background-color: #25D366; /* WhatsApp green */
+        color: #fff;
+    }
+    
+    .copyright {
+        font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+    }
+
+
+    .social-contact {
+    text-align: center;
+    margin-top: clamp(20px, 3vw, 30px);
+}
+
+.social-contact p {
+    color: #ccc;
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    margin-bottom: clamp(10px, 2vw, 15px);
+    line-height: 1.6;
+}
+
+.social-contact .social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(8px, 1.5vw, 12px);
+}
+
+.social-contact a {
+    padding: clamp(8px, 1.5vw, 12px) clamp(20px, 3.5vw, 30px);
+    border-radius: clamp(15px, 3vw, 30px);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 1vw, 8px);
+    transition: all 0.3s ease;
+    min-height: 44px; /* Touch-friendly */
+}
+
+.social-contact a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.social-contact .whatsapp-btn {
+    background-color: #25D366;
+}
+
+.social-contact .whatsapp-btn:hover {
+    background-color: #20b854;
+}
+
+.social-contact .facebook-btn {
+    background-color: #1877F2;
+}
+
+.social-contact .facebook-btn:hover {
+    background-color: #1467d2;
+}
+
+.social-contact .instagram-btn {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.social-contact .instagram-btn:hover {
+    background: linear-gradient(45deg, #d0832c, #cf5a36, #c2233b, #b11f5a, #a41677);
+}
+
+.social-contact .linkedin-btn {
+    background-color: #00386f;
+}
+
+.social-contact .linkedin-btn:hover {
+    background-color: #002f5f;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .social-contact .social-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .social-contact a {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .social-contact p {
+        font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+    }
+    
+    .social-contact a {
+        padding: clamp(6px, 1.2vw, 10px) clamp(15px, 2.5vw, 20px);
+        font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+    }
+}
+
+
+.phone-contact {
+        text-align: center;
+        margin: clamp(10px, 2vw, 20px) 0 clamp(20px, 3vw, 30px);
+    }
+
+    .phone-btn {
+        padding: clamp(8px, 1.5vw, 12px) clamp(20px, 3.5vw, 30px);
+        background-color: #00ffe5;
+        color: #000000;
+        border-radius: clamp(15px, 3vw, 30px);
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(5px, 1vw, 8px);
+        transition: all 0.3s ease;
+        font-size: clamp(0.8rem, 1.5vw, 1rem);
+    }
+
+    .phone-btn:hover {
+        background-color: #00796b;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 151, 139, 0.3);
+    }
+
+    .phone-btn i {
+        font-size: clamp(1rem, 1.8vw, 1.2rem);
+    }
+
+    @media (max-width: 768px) {
+        .phone-btn {
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+            padding: clamp(8px, 1.2vw, 10px) clamp(15px, 3vw, 20px);
+            font-size: clamp(0.7rem, 1.3vw, 0.9rem);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .phone-btn {
+            padding: clamp(6px, 1vw, 8px) clamp(10px, 2vw, 15px);
+            font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+        }
+    }
+
+
+    
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>نأكل إيه  ؟</h1><p></p><p></p>           
+                        <i class="fas fa-utensils"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-page="home" class="active"><i class="fas fa-home"></i><span></span></a></li>
+                    <li><a href="#" data-page="favorites"><i class="fas fa-heart"></i><span></span></a></li>
+                    <li><a href="#" data-page="about"><i class="fas fa-info-circle"></i><span> </span></a></li>
+                    <li><a href="#" data-page="contact"><i class="fas fa-envelope"></i><span> </span></a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section id="home-page">
+            <section class="main-title">
+                <h2>ما عندكش فكرة النهاردة هتاكل إيه؟</h2>
+                <p>ابحث عن وصفات طعام بناءً على المكونات المتوفرة لديك في المنزل أو حسب مزاجك، واحصل على اقتراحات شهية مع طريقة التحضير خطوة بخطوة</p>
+            </section>
+            
+            <section class="search-section">
+                <div class="search-header">
+                    <h3><i class="fas fa-search"></i> ابحث عن وصفة</h3>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="ingredients"><i class="fas fa-carrot"></i> بالمكونات</button>
+                        <button class="tab-btn" data-tab="mood"><i class="fas fa-smile"></i> بالمزاج</button>
+                        <button class="tab-btn" data-tab="random"><i class="fas fa-random"></i> عشوائي</button>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="ingredients-tab">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="أدخل المكونات المتوفرة لديك (مثال: أرز، دجاج، خضار...)">
+                        <button class="search-btn" id="search-ingredients"><i class="fas fa-search"></i> بحث</button>
+                    </div>
+                    
+                    <div class="selected-ingredients" id="selected-ingredients">
+                        <!-- Selected ingredients will appear here -->
+                    </div>
+                    
+                    <div class="filter-options">
+                        <div class="filter-group">
+                            <label for="meal-type"><i class="fas fa-utensils"></i> نوع الوجبة</label>
+                            <select id="meal-type" class="filter-select">
+                                <option value="">الكل</option>
+                                <option value="breakfast">فطار</option>
+                                <option value="lunch">غداء</option>
+                                <option value="dinner">عشاء</option>
+                                <option value="snack">سناك</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="cuisine"><i class="fas fa-globe-africa"></i> المطبخ</label>
+                            <select id="cuisine" class="filter-select">
+                                <option value="">الكل</option>
+                                <option value="arabic">عربي</option>
+                                <option value="egyptian">مصري</option>
+                                <option value="lebanese">لبناني</option>
+                                <option value="syrian">سوري</option>
+                                <option value="indian">هندي</option>
+                                <option value="italian">إيطالي</option>
+                                <option value="mexican">مكسيكي</option>
+                                <option value="japanese">ياباني</option>
+                                <option value="international">دولي</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="time"><i class="fas fa-clock"></i> وقت التحضير</label>
+                            <select id="time" class="filter-select">
+                                <option value="">الكل</option>
+                                <option value="15">أقل من 15 دقيقة</option>
+                                <option value="30">أقل من 30 دقيقة</option>
+                                <option value="60">أقل من ساعة</option>
+                                <option value="90">أقل من ساعة ونصف</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="difficulty"><i class="fas fa-tachometer-alt"></i> الصعوبة</label>
+                            <select id="difficulty" class="filter-select">
+                                <option value="">الكل</option>
+                                <option value="easy">سهلة</option>
+                                <option value="medium">متوسطة</option>
+                                <option value="hard">صعبة</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="mood-tab" style="display: none;">
+                    <div class="search-box">
+                        <select id="mood-select" class="search-input">
+                            <option value="">اختر مزاجك اليوم</option>
+                            <option value="light">خفيف وسريع</option>
+                            <option value="comfort">طعام مريح</option>
+                            <option value="healthy">صحي ومغذي</option>
+                            <option value="rich">دسم ولذيذ</option>
+                            <option value="fancy">فاخر ومميز</option>
+                            <option value="cheap">اقتصادي</option>
+                        </select>
+                        <button class="search-btn" id="search-mood"><i class="fas fa-smile"></i> اقترح</button>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="random-tab" style="display: none;">
+                    <div class="search-box" style="justify-content: center;">
+                        <button class="search-btn" id="search-random" style="padding: clamp(8px, 1.5vw, 12px) clamp(30px, 5vw, 50px);"><i class="fas fa-random"></i> اقتراح عشوائي</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="recipes-section" id="recipes-container">
+                <div class="loading" id="loading-state" style="display: none;">
+                    <span>جاري البحث عن وصفات...</span>
+                    <div class="spinner"></div>
+                </div>
+                
+                <div class="no-results" id="no-results" style="display: none;">
+                    <i class="fas fa-utensils"></i>
+                    <h3>لا توجد وصفات متطابقة</h3>
+                    <p>لم نتمكن من العثور على وصفات تطابق المكونات التي أدخلتها. حاول إضافة مكونات أخرى أو تغيير معايير البحث.</p>
+                    <button class="try-again-btn" id="try-again">حاول مرة أخرى</button>
+                </div>
+            </section>
+        </section>
+        
+        <section id="favorites-page" class="page-section" style="display: none;">
+            <h2 class="main-title">الوصفات المفضلة</h2>
+            <section class="recipes-section" id="favorites-container">
+                <div class="no-results" id="no-favorites" style="display: none;">
+                    <i class="fas fa-heart"></i>
+                    <h3>لا توجد وصفات مفضلة</h3>
+                    <p>لم تقم بإضافة أي وصفات إلى المفضلة بعد. ابحث عن وصفات وأضفها إلى قائمتك!</p>
+                    <button class="try-again-btn" onclick="showPage('home')">ابحث الآن</button>
+                </div>
+            </section>
+        </section>
+        
+
+
+        
+        <section id="about-page" class="page-section about-section">
+            <h2>عن تطبيق "ناكل ايه؟" 🍽️</h2>
+            <p>مرحبًا بك في <span class="highlight">تطبيق "ناكل ايه؟"</span>، الحل السحري ✨ لكل من يتساءل "<span class="highlight">النهاردة هناكل إيه؟</span>" 😋 سواء كنت تبحث عن وصفة سريعة بناءً على المكونات الموجودة في مطبخك 🥕🍗 أو ترغب في تجربة طبق يناسب مزاجك اليومي 😎، نحن هنا لنلهمك بأفكار شهية ومبتكرة!</p>
+        
+            <h3>لماذا تختار "ناكل ايه؟"؟ 🌟</h3>
+            <ul>
+                <li>وصفات متنوعة من كل العالم 🌍: استمتع بمجموعة واسعة من الوصفات من المطابخ العربية 🥙، المصرية، الإيطالية 🍝، الهندية، اليابانية 🍣، وغيرها!</li>
+                <li>بحث ذكي حسب المكونات 🥗: أدخل المكونات المتوفرة لديك وسنقترح وصفات تناسبها في ثوانٍ ⚡.</li>
+                <li>اختيار حسب المزاج 😊: هل أنت في مزاج لوجبة خفيفة 🚴، دسمة 🍔، صحية 🥗، أو فاخرة 🍾؟ اختر مزاجك ودعنا نفاجئك!</li>
+                <li>اقتراحات عشوائية 🎲: جرب زر الاقتراح العشوائي للحصول على وصفة ممتعة وغير متوقعة!</li>
+                <li>تصفية متقدمة 🔍: اختر نوع الوجبة 🍳، المطبخ، وقت التحضير ⏲️، أو مستوى الصعوبة لتخصيص تجربتك.</li>
+                <li>خطوات تحضير واضحة 📝: إرشادات خطوة بخطوة مع نصائح عملية لضمان نجاح وصفتك 🧑‍🍳.</li>
+                <li>حفظ المفضلة 💖: احفظ وصفاتك المفضلة للوصول إليها بسهولة.</li>
+                <li>مشاركة الإبداع 📲: شارك الوصفات مع أصدقائك بنقرة واحدة!</li>
+            </ul>
+        
+            <h3>هدفنا 🎯</h3>
+            <p>نحن في <span class="highlight">"ناكل ايه؟"</span> نسعى لجعل تجربة الطهي ممتعة 🎉، سهلة 🚀، ومليئة بالإلهام، سواء كنت طباخًا مبتدئًا أو محترفًا. نهدف إلى تحويل كل وجبة إلى لحظة مميزة مليئة بالنكهات والسعادة 😍. مع واجهة أنيقة وسهلة الاستخدام، ستجد نفسك تستمتع باكتشاف وصفات جديدة كل يوم 🌈.</p>
+        
+            <h3>مميزات إضافية 🔥</h3>
+            <ul>
+                <li>تحديثات يومية 🆕: وصفات جديدة تضاف بانتظام لتنوع خياراتك.</li>
+                <li>وضع غير متصل 📴: احفظ وصفاتك لتصفحها بدون إنترنت.</li>
+                <li>نصائح التغذية 🥬: معلومات عن القيم الغذائية لدعم أسلوب حياة صحي.</li>
+                <li>دعم متعدد اللغات 🌐: تصفح التطبيق باللغة التي تفضلها.</li>
+                <li>مجتمع الطهاة 👥: انضم إلى مجتمعنا لتبادل الأفكار والوصفات.</li>
+            </ul>
+        
+            <div class="call-to-action">
+                <h3>انضم إلى مغامرة الطهي! 🥄</h3>
+                <p>مع <span class="highlight">"ناكل ايه؟"</span>، لن تعاني من حيرة اختيار الوجبات بعد الآن! حمل التطبيق الآن 📱، استعد لإشعال شغفك بالطهي 🔥، واكتشف عالمًا من النكهات اللذيذة! 😋</p>
+                <a href="https://www.appcreator24.com/app3575690-zh0mg4" class="cta-btn" target="_blank">
+                    <i class="fas fa-download"></i> حمل التطبيق الآن
+                </a>
+            </div>
+        </section>
+        <section id="contact-page" class="page-section" style="display: none;">
+            <h2 class="main-title">اتصل بنا 📩</h2>
+            <div class="phone-contact">
+                <a href="tel:+201201898518" class="phone-btn" aria-label="اتصل بنا مباشرة">
+                    <i class="fas fa-phone"></i> +201201898518
+                </a>
+            </div>
+            <div class="social-contact">
+                <p>أو تواصل معنا مباشرة عبر وسائل التواصل للحصول على رد سريع! 🟢</p>
+                <div class="social-buttons">
+                    <a href="https://wa.me/+201201898518" class="whatsapp-btn" target="_blank" aria-label="تواصل معنا عبر واتساب">
+                        <i class="fab fa-whatsapp"></i> تواصل عبر واتساب 
+                    </a>
+                    <a href="https://www.facebook.com/abdelrahman.hamouda.18?locale=ar_AR" class="facebook-btn" target="_blank" aria-label="تواصل معنا عبر فيسبوك">
+                        <i class="fab fa-facebook-f"></i> تواصل عبر فيسبوك 
+                    </a>
+                    <a href="https://www.instagram.com/hamouda_1000/" class="instagram-btn" target="_blank" aria-label="تواصل معنا عبر إنستغرام">
+                        <i class="fab fa-instagram"></i> تواصل عبر إنستغرام 
+                    </a>
+                    <a href="https://www.linkedin.com/in/abdo-hamouda-a3b609328/" class="linkedin-btn" target="_blank" aria-label="تواصل معنا عبر لينكدإن">
+                        <i class="fab fa-linkedin"></i> تواصل عبر لينكدإن 
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="social-links">
+                <a href="https://www.facebook.com/abdelrahman.hamouda.18?locale=ar_AR" aria-label="تابعنا على فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/hamouda_1000/" aria-label="تابعنا على إنستغرام"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/abdo-hamouda-a3b609328/" aria-label="تواصل معنا على لينكدإن"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://wa.me/+201201898518" class="whatsapp-link" target="_blank" aria-label="تواصل معنا عبر واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <p class="copyright">© 2025 ناكل ايه؟ جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+    
+    <div class="recipe-details" id="recipe-details">
+        <div class="details-header">
+            <img src="" alt="Recipe Image" class="details-img" id="details-img">
+            <button class="close-details" id="close-details">×</button>
+        </div>
+        <div class="details-content">
+            <h2 class="details-title" id="details-title"></h2>
+            <div class="details-meta">
+                <span><i class="fas fa-clock"></i> <span id="details-time"></span> دقيقة</span>
+                <span><i class="fas fa-utensils"></i> <span id="details-type"></span></span>
+                <span><i class="fas fa-tachometer-alt"></i> <span id="details-difficulty"></span></span>
+            </div>
+            
+            <div class="details-section">
+                <h3 class="section-title"><i class="fas fa-carrot"></i> المكونات</h3>
+                <ul class="ingredients-list" id="ingredients-list">
+                </ul>
+            </div>
+            
+            <div class="details-section">
+                <h3 class="section-title"><i class="fas fa-list-ol"></i> خطوات التحضير</h3>
+                <ol class="steps-list" id="steps-list">
+                </ol>
+            </div>
+            
+            <div class="details-actions">
+                <button class="action-btn fav-btn" id="details-fav-btn"><i class="far fa-heart"></i> حفظ في المفضلة</button>
+                <button class="action-btn share-btn" id="details-share-btn"><i class="fas fa-share-alt"></i> مشاركة</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+    
+    <script>
+function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(`${pageId}-page`).style.display = 'block';
+
+            document.querySelectorAll('nav ul li a').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Load all recipes when returning to home page
+            if (pageId === 'home') {
+                displayRecipes(recipes);
+            }
+        }
+
+        // Function to display recipes
+        function displayRecipes(recipesToShow) {
+            const recipesContainer = document.getElementById('recipes-container');
+            const loadingState = document.getElementById('loading-state');
+            const noResults = document.getElementById('no-results');
+
+            recipesContainer.innerHTML = '';
+            loadingState.style.display = 'block';
+            noResults.style.display = 'none';
+
+            setTimeout(() => {
+                loadingState.style.display = 'none';
+                if (recipesToShow.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    recipesToShow.forEach(recipe => {
+                        const recipeCard = document.createElement('div');
+                        recipeCard.classList.add('recipe-card');
+                        recipeCard.innerHTML = `
+                            <img src="${recipe.image}" alt="${recipe.name}">
+                            <h3>${recipe.name}</h3>
+                            <p>${recipe.description}</p>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-clock"></i> ${recipe.time} دقيقة</span>
+                                <span><i class="fas fa-utensils"></i> ${recipe.type}</span>
+                            </div>
+                            <button class="view-recipe-btn" data-id="${recipe.id}">عرض الوصفة</button>
+                        `;
+                        recipesContainer.appendChild(recipeCard);
+                    });
+                }
+            }, 1000);
+        }
+
+        // Function to handle tab switching
+        function handleTabSwitching() {
+            document.querySelectorAll('.tab-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    document.getElementById(`${button.dataset.tab}-tab`).style.display = 'block';
+                });
+            });
+        }
+
+        // Function to handle navigation
+        function handleNavigation() {
+            document.querySelectorAll('nav ul li a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.dataset.page;
+                    showPage(pageId);
+                });
+            });
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home'); // Show home page with all recipes by default
+            handleTabSwitching();
+            handleNavigation();
+
+            // Handle search by ingredients
+            document.getElementById('search-ingredients').addEventListener('click', () => {
+                const input = document.querySelector('.search-input').value.toLowerCase().split(',').map(item => item.trim());
+                const filteredRecipes = recipes.filter(recipe => 
+                    input.every(ingredient => recipe.ingredients.some(ing => ing.toLowerCase().includes(ingredient)))
+                );
+                displayRecipes(filteredRecipes);
+            });
+
+            // Handle search by mood
+            document.getElementById('search-mood').addEventListener('click', () => {
+                const mood = document.getElementById('mood-select').value;
+                const filteredRecipes = mood ? recipes.filter(recipe => recipe.mood.includes(mood)) : recipes;
+                displayRecipes(filteredRecipes);
+            });
+
+            // Handle random recipe
+            document.getElementById('search-random').addEventListener('click', () => {
+                const randomRecipe = [recipes[Math.floor(Math.random() * recipes.length)]];
+                displayRecipes(randomRecipe);
+            });
+
+            // Handle try again button
+            document.getElementById('try-again').addEventListener('click', () => {
+                document.querySelector('.search-input').value = '';
+                displayRecipes(recipes);
+            });
+        });
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Here you can add code to load the corresponding page
+                    const page = this.getAttribute('data-page');
+                    console.log(`Loading page: ${page}`);
+                });
+            });
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            // Page Navigation
+            const pages = document.querySelectorAll('.container > section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            function showPage(pageId) {
+                pages.forEach(page => page.style.display = 'none');
+                document.getElementById(pageId + '-page').style.display = 'block';
+                
+                if (pageId === 'favorites') {
+                    displayFavorites();
+                }
+            }
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // Tab switching functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    tabContents.forEach(content => content.style.display = 'none');
+                    
+                    const tabId = btn.getAttribute('data-tab') + '-tab';
+                    document.getElementById(tabId).style.display = 'block';
+                });
+            });
+            
+            // Ingredients search functionality
+            const searchInput = document.querySelector('.search-input');
+            const selectedIngredientsContainer = document.getElementById('selected-ingredients');
+            const searchIngredientsBtn = document.getElementById('search-ingredients');
+            const searchMoodBtn = document.getElementById('search-mood');
+            const searchRandomBtn = document.getElementById('search-random');
+            const tryAgainBtn = document.getElementById('try-again');
+            const recipesContainer = document.getElementById('recipes-container');
+            const loadingState = document.getElementById('loading-state');
+            const noResults = document.getElementById('no-results');
+            
+            let selectedIngredients = [];
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    addIngredient();
+                }
+            });
+            
+            searchIngredientsBtn.addEventListener('click', addIngredient);
+            
+            function addIngredient() {
+                const ingredient = searchInput.value.trim();
+                
+                if (ingredient && !selectedIngredients.includes(ingredient)) {
+                    selectedIngredients.push(ingredient);
+                    updateSelectedIngredients();
+                    searchInput.value = '';
+                }
+            }
+            
+            function updateSelectedIngredients() {
+                selectedIngredientsContainer.innerHTML = '';
+                
+                selectedIngredients.forEach(ingredient => {
+                    const tag = document.createElement('div');
+                    tag.className = 'ingredient-tag';
+                    tag.innerHTML = `
+                        ${ingredient}
+                        <button class="remove-ingredient" data-ingredient="${ingredient}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    selectedIngredientsContainer.appendChild(tag);
+                });
+                
+                document.querySelectorAll('.remove-ingredient').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const ingredientToRemove = this.getAttribute('data-ingredient');
+                        selectedIngredients = selectedIngredients.filter(i => i !== ingredientToRemove);
+                        updateSelectedIngredients();
+                    });
+                });
+            }
+            
+            searchIngredientsBtn.addEventListener('click', function() {
+                if (selectedIngredients.length === 0) {
+                    alert('الرجاء إدخال مكون واحد على الأقل');
+                    return;
+                }
+                
+                searchRecipes({ type: 'ingredients', ingredients: selectedIngredients });
+            });
+            
+            searchMoodBtn.addEventListener('click', function() {
+                const mood = document.getElementById('mood-select').value;
+                
+                if (!mood) {
+                    alert('الرجاء اختيار مزاجك اليوم');
+                    return;
+                }
+                
+                searchRecipes({ type: 'mood', mood: mood });
+            });
+            
+            searchRandomBtn.addEventListener('click', function() {
+                searchRecipes({ type: 'random' });
+            });
+            
+            tryAgainBtn.addEventListener('click', function() {
+                noResults.style.display = 'none';
+            });
+            
+            function searchRecipes(params) {
+                recipesContainer.innerHTML = '';
+                loadingState.style.display = 'flex';
+                noResults.style.display = 'none';
+                
+                setTimeout(() => {
+                    loadingState.style.display = 'none';
+                    
+                    let filteredRecipes = [];
+                    
+                    if (params.type === 'ingredients') {
+                        filteredRecipes = mockRecipes.filter(recipe => {
+                            return params.ingredients.some(ingredient => {
+                                return recipe.ingredients.some(item => 
+                                    item.toLowerCase().trim().includes(ingredient.toLowerCase().trim())
+                                );
+                            });
+                        });
+                    } else if (params.type === 'mood') {
+                        filteredRecipes = mockRecipes.filter(recipe => {
+                            return recipe.mood.includes(params.mood);
+                        });
+                    } else {
+                        filteredRecipes = [...mockRecipes]
+                            .sort(() => 0.5 - Math.random())
+                            .slice(0, 3);
+                    }
+                    
+                    const mealType = document.getElementById('meal-type').value;
+                    const cuisine = document.getElementById('cuisine').value;
+                    const time = document.getElementById('time').value;
+                    const difficulty = document.getElementById('difficulty').value;
+                    
+                    if (mealType) {
+                        filteredRecipes = filteredRecipes.filter(recipe => recipe.type === mealType);
+                    }
+                    
+                    if (cuisine) {
+                        filteredRecipes = filteredRecipes.filter(recipe => recipe.cuisine === cuisine);
+                    }
+                    
+                    if (time) {
+                        filteredRecipes = filteredRecipes.filter(recipe => recipe.time <= parseInt(time));
+                    }
+                    
+                    if (difficulty) {
+                        filteredRecipes = filteredRecipes.filter(recipe => recipe.difficulty === difficulty);
+                    }
+                    
+                    if (filteredRecipes.length > 0) {
+                        displayRecipes(filteredRecipes, recipesContainer);
+                    } else {
+                        noResults.style.display = 'block';
+                    }
+                }, 1500);
+            }
+            
+            function displayRecipes(recipes, container) {
+                container.innerHTML = '';
+                
+                recipes.forEach(recipe => {
+                    const recipeCard = document.createElement('div');
+                    recipeCard.className = 'recipe-card';
+                    recipeCard.innerHTML = `
+                        <img src="${recipe.image}" alt="${recipe.name}" class="recipe-img">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">
+                                ${recipe.name}
+                                <span><i class="fas fa-star" style="color: var(--secondary-color);"></i> ${recipe.rating}</span>
+                            </h3>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-clock"></i> ${recipe.time} دقيقة</span>
+                                <span><i class="fas fa-utensils"></i> ${getTypeName(recipe.type)}</span>
+                                <span><i class="fas fa-tachometer-alt"></i> ${getDifficultyName(recipe.difficulty)}</span>
+                            </div>
+                            <p class="recipe-desc">${recipe.description}</p>
+                            <div class="recipe-actions">
+                                <button class="action-btn view-btn" data-id="${recipe.id}">
+                                    <i class="fas fa-eye"></i> عرض الوصفة
+                                </button>
+                                <button class="action-btn fav-btn ${isFavorite(recipe.id) ? 'favorited' : ''}" data-id="${recipe.id}">
+                                    <i class="${isFavorite(recipe.id) ? 'fas' : 'far'} fa-heart"></i> ${isFavorite(recipe.id) ? 'مفضلة' : 'إضافة للمفضلة'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(recipeCard);
+                });
+                
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const recipeId = this.getAttribute('data-id');
+                        showRecipeDetails(recipeId);
+                    });
+                });
+                
+                document.querySelectorAll('.fav-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const recipeId = this.getAttribute('data-id');
+                        toggleFavorite(recipeId);
+                        
+                        if (this.classList.contains('favorited')) {
+                            this.classList.remove('favorited');
+                            this.innerHTML = `<i class="far fa-heart"></i> إضافة للمفضلة`;
+                        } else {
+                            this.classList.add('favorited');
+                            this.innerHTML = `<i class="fas fa-heart"></i> مفضلة`;
+                        }
+                    });
+                });
+            }
+            
+            function displayFavorites() {
+                const favoritesContainer = document.getElementById('favorites-container');
+                const noFavorites = document.getElementById('no-favorites');
+                const favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '[]');
+                const favoriteRecipes = mockRecipes.filter(recipe => favorites.includes(recipe.id));
+                
+                if (favoriteRecipes.length > 0) {
+                    noFavorites.style.display = 'none';
+                    displayRecipes(favoriteRecipes, favoritesContainer);
+                } else {
+                    noFavorites.style.display = 'block';
+                }
+            }
+            
+            const recipeDetails = document.getElementById('recipe-details');
+            const closeDetailsBtn = document.getElementById('close-details');
+            const detailsTitle = document.getElementById('details-title');
+            const detailsImg = document.getElementById('details-img');
+            const detailsTime = document.getElementById('details-time');
+            const detailsType = document.getElementById('details-type');
+            const detailsDifficulty = document.getElementById('details-difficulty');
+            const ingredientsList = document.getElementById('ingredients-list');
+            const stepsList = document.getElementById('steps-list');
+            const detailsFavBtn = document.getElementById('details-fav-btn');
+            const detailsShareBtn = document.getElementById('details-share-btn');
+            
+            let currentRecipeId = null;
+            
+            function showRecipeDetails(recipeId) {
+                currentRecipeId = recipeId;
+                const recipe = mockRecipes.find(r => r.id === recipeId);
+                
+                if (recipe) {
+                    detailsTitle.textContent = recipe.name;
+                    detailsImg.src = recipe.image;
+                    detailsTime.textContent = recipe.time;
+                    detailsType.textContent = getTypeName(recipe.type);
+                    detailsDifficulty.textContent = getDifficultyName(recipe.difficulty);
+                    
+                    ingredientsList.innerHTML = '';
+                    recipe.ingredients.forEach(ingredient => {
+                        const li = document.createElement('li');
+                        li.textContent = ingredient;
+                        ingredientsList.appendChild(li);
+                    });
+                    
+                    stepsList.innerHTML = '';
+                    recipe.steps.forEach(step => {
+                        const li = document.createElement('li');
+                        li.textContent = step;
+                        stepsList.appendChild(li);
+                    });
+                    
+                    if (isFavorite(recipeId)) {
+                        detailsFavBtn.innerHTML = '<i class="fas fa-heart"></i> إزالة من المفضلة';
+                        detailsFavBtn.classList.add('favorited');
+                    } else {
+                        detailsFavBtn.innerHTML = '<i class="far fa-heart"></i> إضافة للمفضلة';
+                        detailsFavBtn.classList.remove('favorited');
+                    }
+                    
+                    recipeDetails.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+            
+            closeDetailsBtn.addEventListener('click', function() {
+                recipeDetails.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            detailsFavBtn.addEventListener('click', function() {
+                if (currentRecipeId) {
+                    toggleFavorite(currentRecipeId);
+                    
+                    if (this.classList.contains('favorited')) {
+                        this.classList.remove('favorited');
+                        this.innerHTML = '<i class="far fa-heart"></i> إضافة للمفضلة';
+                    } else {
+                        this.classList.add('favorited');
+                        this.innerHTML = '<i class="fas fa-heart"></i> إزالة من المفضلة';
+                    }
+                    
+                    const cardFavBtn = document.querySelector(`.recipe-card .fav-btn[data-id="${currentRecipeId}"]`);
+                    if (cardFavBtn) {
+                        if (cardFavBtn.classList.contains('favorited')) {
+                            cardFavBtn.classList.remove('favorited');
+                            cardFavBtn.innerHTML = `<i class="far fa-heart"></i> إضافة للمفضلة`;
+                        } else {
+                            cardFavBtn.classList.add('favorited');
+                            cardFavBtn.innerHTML = `<i class="fas fa-heart"></i> مفضلة`;
+                        }
+                    }
+                }
+            });
+            
+            detailsShareBtn.addEventListener('click', function() {
+                const recipe = mockRecipes.find(r => r.id === currentRecipeId);
+                if (!recipe) return;
+                
+                const shareData = {
+                    title: recipe.name,
+                    text: `جرب هذه الوصفة اللذيذة: ${recipe.name}`,
+                    url: window.location.href
+                };
+                
+                if (navigator.share) {
+                    navigator.share(shareData)
+                        .catch(error => console.log('Error sharing:', error));
+                } else {
+                    navigator.clipboard.writeText(shareData.url).then(() => {
+                        alert('تم نسخ رابط الوصفة إلى الحافظة!');
+                    }).catch(() => {
+                        alert('فشل في نسخ الرابط. يمكنك مشاركة الرابط يدويًا: ' + shareData.url);
+                    });
+                }
+            });
+            
+            function getTypeName(type) {
+                const types = {
+                    'breakfast': 'فطار',
+                    'lunch': 'غداء',
+                    'dinner': 'عشاء',
+                    'snack': 'سناك'
+                };
+                return types[type] || type;
+            }
+            
+            function getDifficultyName(difficulty) {
+                const difficulties = {
+                    'easy': 'سهلة',
+                    'medium': 'متوسطة',
+                    'hard': 'صعبة'
+                };
+                return difficulties[difficulty] || difficulty;
+            }
+            
+            function isFavorite(recipeId) {
+                const favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '[]');
+                return favorites.includes(recipeId);
+            }
+            
+            function toggleFavorite(recipeId) {
+                let favorites = JSON.parse(localStorage.getItem('favoriteRecipes') || '[]');
+                
+                if (favorites.includes(recipeId)) {
+                    favorites = favorites.filter(id => id !== recipeId);
+                } else {
+                    favorites.push(recipeId);
+                }
+                
+                localStorage.setItem('favoriteRecipes', JSON.stringify(favorites));
+            }
+            
+            const mockRecipes = [
+                {
+                    id: '1',
+                    name: 'كشري مصري',
+                    image: 'https://cdn.arabsstock.com/uploads/images/74307/a-dish-of-the-famous-thumbnail-74307.webp',
+                    description: 'الطبق المصري الشعبي المفضل، مزيج من الأرز والمعكرونة والعدس مع الصلصة الحارة والثومية.',
+                    time: 45,
+                    type: 'lunch',
+                    cuisine: 'egyptian',
+                    difficulty: 'medium',
+                    rating: '4.8',
+                    mood: ['comfort', 'rich'],
+                    ingredients: [
+                        'أرز',
+                        'معكرونة',
+                        'عدس بني',
+                        'بصل',
+                        'ثوم',
+                        'خل',
+                        'طماطم',
+                        'زيت',
+                        'ملح',
+                        'فلفل',
+                        'كمون'
+                    ],
+                    steps: [
+                        'سلق العدس حتى ينضج.',
+                        'سلق الأرز والمعكرونة بشكل منفصل.',
+                        'تحضير الصلصة بسلق الطماطم مع البصل والثوم والتوابل.',
+                        'تحضير الثومية بخلط الثوم المهروس مع الخل والملح.',
+                        'تجهيز البصل المقلي.',
+                        'تجميع المكونات مع بعضها وتقديمها.'
+                    ]
+                },
+                {
+                    id: '2',
+                    name: 'فتة الدجاج',
+                    image: 'https://assets.unileversolutions.com/recipes-v2/248430.png',
+                    description: 'طبق عربي شهير من الخبز المحمص مع اللبن والحمص والدجاج، يقدم في المناسبات.',
+                    time: 60,
+                    type: 'lunch',
+                    cuisine: 'arabic',
+                    difficulty: 'medium',
+                    rating: '4.6',
+                    mood: ['comfort', 'rich', 'fancy'],
+                    ingredients: [
+                        'خبز عربي',
+                        'دجاج',
+                        'لبن',
+                        'حمص مسلوق',
+                        'ثوم',
+                        'صنوبر',
+                        'زبدة',
+                        'ملح',
+                        'بهارات'
+                    ],
+                    steps: [
+                        'تحميص الخبز في الفرن حتى يصبح مقرمشًا.',
+                        'سلق الدجاج مع البهارات حتى ينضج.',
+                        'تحضير اللبن مع الثوم المهروس والملح.',
+                        'تحمير الصنوبر بالزبدة.',
+                        'تجميع المكونات في طبقات وتقديمها.'
+                    ]
+                },
+                {
+                    id: '3',
+                    name: 'شوربة عدس',
+                    image: 'https://i.pinimg.com/564x/9d/6c/69/9d6c69a1c46a401aeee2621dbcccb88a.jpg',
+                    description: 'شوربة العدس المغذية واللذيذة، مثالية للطقس البارد أو كوجبة خفيفة وصحية.',
+                    time: 30,
+                    type: 'dinner',
+                    cuisine: 'international',
+                    difficulty: 'easy',
+                    rating: '4.5',
+                    mood: ['light', 'healthy', 'comfort'],
+                    ingredients: [
+                        'عدس أحمر',
+                        'جزر',
+                        'بصل',
+                        'ثوم',
+                        'مرق دجاج',
+                        'كمون',
+                        'ملح',
+                        'فلفل',
+                        'زيت زيتون'
+                    ],
+                    steps: [
+                        'سلق العدس في مرق الدجاج حتى ينضج.',
+                        'إضافة الخضار المفروم والتوابل.',
+                        'خلط الشوربة حتى تصبح ناعمة.',
+                        'تزيينها بزيت الزيتون والكمون.',
+                        'تقديمها ساخنة.'
+                    ]
+                },
+                {
+                    id: '4',
+                    name: 'سلطة التبولة',
+                    image: 'https://img.youm7.com/ArticleImgs/2024/2/8/1104999-%D8%A7%D9%84%D8%AA%D8%A8%D9%88%D9%84%D8%A9-%D8%A8%D9%85%D9%83%D9%88%D9%86%D8%A7%D8%AA-%D8%B3%D9%87%D9%84%D8%A9.png',
+                    description: 'سلطة لبنانية تقليدية من البرغل والبقدونس مع الخضار الطازجة وعصير الليمون.',
+                    time: 20,
+                    type: 'lunch',
+                    cuisine: 'lebanese',
+                    difficulty: 'easy',
+                    rating: '4.7',
+                    mood: ['light', 'healthy'],
+                    ingredients: [
+                        'برغل ناعم',
+                        'بقدونس',
+                        'طماطم',
+                        'خيار',
+                        'بصل أخضر',
+                        'نعناع',
+                        'ليمون',
+                        'زيت زيتون',
+                        'ملح'
+                    ],
+                    steps: [
+                        'نقع البرغل في الماء لمدة 15 دقيقة.',
+                        'فرم البقدونس والنعناع فرمًا ناعمًا.',
+                        'تقطيع الخضار إلى مكعبات صغيرة.',
+                        'خلط جميع المكونات مع عصير الليمون وزيت الزيتون والملح.',
+                        'تبريد السلطة قبل التقديم.'
+                    ]
+                },
+                {
+                    id: '5',
+                    name: 'مكرونة بالبشاميل',
+                    image: 'https://img.youm7.com/ArticleImgs/2017/12/1/238681-%D8%B7%D8%B1%D9%8A%D9%82-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%A7%D9%85%D9%8A%D9%84-(3).jpg',
+                    description: 'طبق المكرونة باللحم المفروم وصلصة البشاميل المخبوزة، طبق رئيسي شهي ومشبع.',
+                    time: 75,
+                    type: 'lunch',
+                    cuisine: 'international',
+                    difficulty: 'hard',
+                    rating: '4.9',
+                    mood: ['rich', 'comfort', 'fancy'],
+                    ingredients: [
+                        'مكرونة',
+                        'لحم مفروم',
+                        'بصل',
+                        'ثوم',
+                        'طماطم',
+                        'زبدة',
+                        'دقيق',
+                        'حليب',
+                        'جبنة',
+                        'بهارات',
+                        'ملح',
+                        'فلفل'
+                    ],
+                    steps: [
+                        'سلق المكرونة حتى تنضج نصف نضج.',
+                        'تحضير حشوة اللحم بتحمير البصل والثوم ثم إضافة اللحم والطماطم والتوابل.',
+                        'تحضير البشاميل بذوبان الزبدة وإضافة الدقيق ثم الحليب مع التحريك المستمر.',
+                        'تجميع المكرونة مع حشوة اللحم في صينية ثم صب البشاميل فوقها.',
+                        'رش الجبنة واخبزها في الفرن حتى تتحمر.'
+                    ]
+                },
+                {
+                    id: '6',
+                    name: 'فطائر سبانخ',
+                    image: 'https://www.arabianrecipe.com/wp-content/uploads/2018/02/%D9%85%D8%B9%D8%AC%D9%86%D8%A7%D8%AA-%D8%B3%D8%A8%D8%A7%D9%86%D8%AE1.jpg',
+                    description: 'فطائر محشوة بالسبانخ والجبنة، مثالية للفطور أو كسناك خفيف وصحي.',
+                    time: 40,
+                    type: 'breakfast',
+                    cuisine: 'arabic',
+                    difficulty: 'medium',
+                    rating: '4.4',
+                    mood: ['light', 'healthy'],
+                    ingredients: [
+                        'عجينة فطائر',
+                        'سبانخ',
+                        'بصل',
+                        'جبنة فيتا',
+                        'ليمون',
+                        'زيت زيتون',
+                        'ملح',
+                        'فلفل'
+                    ],
+                    steps: [
+                        'سلق السبانخ وتصفيتها من الماء.',
+                        'تقليب البصل في الزيت ثم إضافة السبانخ والتوابل.',
+                        'إضافة الجبنة المفتتة وعصير الليمون.',
+                        'حشو العجائن بمزيج السبانخ والجبنة.',
+                        'خبز الفطائر في الفرن حتى تتحمر.'
+                    ]
+                },
+                {
+                    id: '7',
+                    name: 'سندويشات التونة',
+                    image: 'https://www.riomareme.com/wp-content/uploads/2018/06/toast.png',
+                    description: 'سندويشات سريعة التحضير من التونة مع الخضار والمايونيز، مثالية للوجبات الخفيفة.',
+                    time: 10,
+                    type: 'snack',
+                    cuisine: 'international',
+                    difficulty: 'easy',
+                    rating: '4.2',
+                    mood: ['light', 'healthy', 'cheap'],
+                    ingredients: [
+                        'خبز',
+                        'تونة معلبة',
+                        'مايونيز',
+                        'خس',
+                        'طماطم',
+                        'خيار',
+                        'ليمون',
+                        'ملح',
+                        'فلفل'
+                    ],
+                    steps: [
+                        'تصفية التونة من الزيت.',
+                        'خلط التونة مع المايونيز وعصير الليمون والتوابل.',
+                        'تحضير شرائح الخضار.',
+                        'توزيع خليط التونة على الخبز ثم إضافة الخضار.',
+                        'تغطية السندويشات وتقديمها.'
+                    ]
+                },
+                {
+                    id: '8',
+                    name: 'منسف الأردني',
+                    image: 'https://www.zakibook.com/wp-content/uploads/2015/08/image126.jpg',
+                    description: 'طبق أردني تقليدي من اللحم مع الأرز واللبن المنسف، يقدم في المناسبات الخاصة.',
+                    time: 90,
+                    type: 'dinner',
+                    cuisine: 'arabic',
+                    difficulty: 'hard',
+                    rating: '4.8',
+                    mood: ['rich', 'fancy'],
+                    ingredients: [
+                        'لحم ضأن',
+                        'أرز',
+                        'لبن منسف',
+                        'خبز شراك',
+                        'لوز',
+                        'صنوبر',
+                        'زبدة',
+                        'بهارات',
+                        'ملح'
+                    ],
+                    steps: [
+                        'سلق اللحم مع البهارات حتى ينضج.',
+                        'تحضير لبن المنسف بخلط اللبن مع البهارات.',
+                        'سلق الأرز حتى ينضج.',
+                        'تحمير اللوز والصنوبر بالزبدة.',
+                        'تجميع الطبق بوضع الخبز ثم الأرز ثم اللحم وصب اللبن فوقه.',
+                        'تزيين الطبق بالمكسرات وتقديمه.'
+                    ]
+                },
+                {
+                    id: '9',
+                    name: 'حمص بالطحينة',
+                    image: 'https://www.almowaten.net/wp-content/uploads/2020/09/%D8%A3%D8%B3%D9%87%D9%84-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D9%84%D8%B9%D9%85%D9%84-%D8%AD%D9%85%D8%B5-%D8%A8%D8%B7%D8%AD%D9%8A%D9%86%D8%A9.jpg',
+                    description: 'طبق جانبي عربي كلاسيكي من الحمص المهروس مع الطحينة وعصير الليمون.',
+                    time: 15,
+                    type: 'snack',
+                    cuisine: 'lebanese',
+                    difficulty: 'easy',
+                    rating: '4.6',
+                    mood: ['light', 'healthy', 'cheap'],
+                    ingredients: [
+                        'حمص مسلوق',
+                        'طحينة',
+                        'ليمون',
+                        'ثوم',
+                        'زيت زيتون',
+                        'ملح',
+                        'كمون'
+                    ],
+                    steps: [
+                        'هرس الحمص المسلوق في خلاط الطعام.',
+                        'إضافة الطحينة وعصير الليمون والثوم المهروس والملح والكمون.',
+                        'خلط المكونات حتى تصبح ناعمة.',
+                        'وضع الحمص في طبق وتزيينه بزيت الزيتون والكمون.',
+                        'تقديمه مع الخبز العربي.'
+                    ]
+                },
+                {
+                    id: '10',
+                    name: 'مقلوبة الدجاج',
+                    image: 'https://fatfoutah.wordpress.com/wp-content/uploads/2020/02/d985d982d984d988d8a8d8a9-d8afd8acd8a7d8ac.jpg',
+                    description: 'طبق عربي شهير من الأرز مع الدجاج والخضار، يقلب عند التقديم ليعطي شكلًا مميزًا.',
+                    time: 70,
+                    type: 'lunch',
+                    cuisine: 'arabic',
+                    difficulty: 'medium',
+                    rating: '4.7',
+                    mood: ['comfort', 'rich'],
+                    ingredients: [
+                        'أرز',
+                        'دجاج',
+                        'باذنجان',
+                        'بطاطس',
+                        'بصل',
+                        'ثوم',
+                        'طماطم',
+                        'بهارات',
+                        'زيت',
+                        'ملح'
+                    ],
+                    steps: [
+                        'قلي شرائح الباذنجان والبطاطس حتى تتحمر.',
+                        'طهي الدجاج مع البصل والثوم والبهارات.',
+                        'وضع طبقات من الباذنجان والبطاطس والدجاج في قدر.',
+                        'إضافة الأرز المغسول فوق المكونات.',
+                        'طهي المقلوبة على نار هادئة حتى ينضج الأرز.',
+                        'قلب القدر في طبق التقديم وزينه بالمكسرات.'
+                    ]
+                },
+                {
+                    id: '11',
+                    name: 'بان كيك',
+                    image: 'https://cdn.salla.sa/lwlEj/lfYM523nuTvOUc0oOvcZwYBC638EjxmrIAhnx9Mk.jpg',
+                    description: 'فطائر البان كيك الطرية، مثالية للفطور مع العسل أو الفواكه.',
+                    time: 20,
+                    type: 'breakfast',
+                    cuisine: 'international',
+                    difficulty: 'easy',
+                    rating: '4.5',
+                    mood: ['light', 'comfort'],
+                    ingredients: [
+                        'دقيق',
+                        'حليب',
+                        'بيض',
+                        'سكر',
+                        'بيكنج باودر',
+                        'زبدة',
+                        'فانيليا',
+                        'ملح'
+                    ],
+                    steps: [
+                        'خلط الدقيق مع البيكنج باودر والسكر والملح.',
+                        'إضافة البيض والحليب والفانيليا والزبدة المذابة.',
+                        'خلط المكونات حتى تصبح عجينة سائلة.',
+                        'تسخين مقلاة وصب كمية صغيرة من العجينة.',
+                        'قلي البان كيك حتى يتحمر من الجهتين.',
+                        'تقديمه مع العسل أو الفواكه.'
+                    ]
+                },
+                {
+                    id: '12',
+                    name: 'شاورما الدجاج',
+                    image: 'https://png.pngtree.com/thumb_back/fh260/background/20240525/pngtree-arabic-chicken-shawarma-generate-ai-image_15729960.jpg',
+                    description: 'ساندويتشات شاورما الدجاج اللذيذة مع الثومية والمخلل.',
+                    time: 30,
+                    type: 'dinner',
+                    cuisine: 'arabic',
+                    difficulty: 'medium',
+                    rating: '4.8',
+                    mood: ['rich', 'comfort'],
+                    ingredients: [
+                        'دجاج',
+                        'لبن',
+                        'ثوم',
+                        'خل',
+                        'بهارات شاورما',
+                        'خبز عربي',
+                        'طماطم',
+                        'خس',
+                        'مخلل',
+                        'زيت'
+                    ],
+                    steps: [
+                        'تتبيل الدجاج باللبن والخل وبهارات الشاورما لمدة ساعة.',
+                        'طهي الدجاج في مقلاة حتى ينضج.',
+                        'تحضير الثومية بخلط اللبن مع الثوم المهروس.',
+                        'تقطيع الخضار إلى شرائح.',
+                        'لف الدجاج والخضار والثومية في الخبز العربي.',
+                        'تحمير الساندويتشات في مقلاة وتقديمها.'
+                    ]
+                },
+                {
+                    id: '13',
+                    name: 'كبسة اللحم',
+                    image: 'https://static.webteb.net/images/content/tbl_articles_article_22065_142afa83fd-b2e5-4a52-a156-e7ecbc1f3f3a.jpg',
+                    description: 'طبق سعودي تقليدي من الأرز المبهر مع اللحم، يقدم مع الصلصة والمكسرات.',
+                    time: 90,
+                    type: 'dinner',
+                    cuisine: 'arabic',
+                    difficulty: 'hard',
+                    rating: '4.9',
+                    mood: ['rich', 'fancy'],
+                    ingredients: [
+                        'لحم بقري',
+                        'أرز بسمتي',
+                        'طماطم',
+                        'بصل',
+                        'ثوم',
+                        'بهارات كبسة',
+                        'زيت',
+                        'لوز',
+                        'زبيب',
+                        'ملح'
+                    ],
+                    steps: [
+                        'طهي اللحم مع البصل والثوم والبهارات حتى ينضج.',
+                        'إضافة الطماطم المهروسة وطهيها لتحضير الصلصة.',
+                        'سلق الأرز مع بهارات الكبسة.',
+                        'تحمير اللوز والزبيب بالزيت.',
+                        'تقديم الأرز مع اللحم وتزيينه بالمكسرات.'
+                    ]
+                },
+                {
+                    id: '14',
+                    name: 'فول مدمس',
+                    image: 'https://cdn.arabsstock.com/uploads/images/57576/a-plate-of-delicious-beans-thumbnail-57576.webp',
+                    description: 'طبق مصري شعبي للفطور من الفول المدمس مع الزيت والتوابل.',
+                    time: 20,
+                    type: 'breakfast',
+                    cuisine: 'egyptian',
+                    difficulty: 'easy',
+                    rating: '4.3',
+                    mood: ['light', 'healthy', 'cheap'],
+                    ingredients: [
+                        'فول مدمس',
+                        'زيت زيتون',
+                        'ليمون',
+                        'ثوم',
+                        'كمون',
+                        'ملح',
+                        'فلفل',
+                        'خبز بلدي'
+                    ],
+                    steps: [
+                        'تسخين الفول المدمس في قدر.',
+                        'إضافة الثوم المهروس وعصير الليمون والكمون والملح.',
+                        'خلط الفول مع زيت الزيتون.',
+                        'تقديمه ساخنًا مع الخبز البلدي.'
+                    ]
+                },
+                {
+                    id: '15',
+                    name: 'ورق عنب',
+                    image: 'https://cdn.salla.sa/EnwjB/TEF1ve4Jjmk8FBKEM9b2gBSWtQjyqZ9zf9A0r5TW.jpg',
+                    description: 'طبق سوري تقليدي من ورق العنب المحشو بالأرز والخضار.',
+                    time: 60,
+                    type: 'lunch',
+                    cuisine: 'syrian',
+                    difficulty: 'medium',
+                    rating: '4.6',
+                    mood: ['healthy', 'fancy'],
+                    ingredients: [
+                        'ورق عنب',
+                        'أرز',
+                        'طماطم',
+                        'بقدونس',
+                        'بصل',
+                        'ليمون',
+                        'زيت زيتون',
+                        'ملح',
+                        'فلفل'
+                    ],
+                    steps: [
+                        'نقع ورق العنب في الماء الساخن لتليينه.',
+                        'خلط الأرز مع الخضار المفرومة والتوابل.',
+                        'لف الحشوة في ورق العنب.',
+                        'طهي ورق العنب في قدر مع عصير الليمون وزيت الزيتون.',
+                        'تقديمه باردًا أو ساخنًا.'
+                    ]
+                },
+                {
+        "id": "16",
+        "name": "بيتزا مارغريتا",
+        "image": "https://images.arla.com/recordid/D283CF2C-B0D1-45FF-BA57AA4BAFD4E220/margherita-pizza-with-cauliflower-crust.jpg",
+        "description": "بيتزا إيطالية كلاسيكية مع صلصة الطماطم، جبنة الموزاريلا، والريحان الطازج.",
+        "time": 30,
+        "type": "dinner",
+        "cuisine": "italian",
+        "difficulty": "medium",
+        "rating": "4.7",
+        "mood": ["comfort", "fancy"],
+        "ingredients": [
+            "عجينة بيتزا",
+            "طماطم",
+            "جبنة موزاريلا",
+            "ريحان",
+            "زيت زيتون",
+            "ملح",
+            "فلفل"
+        ],
+        "steps": [
+            "فرد عجينة البيتزا في صينية.",
+            "تحضير صلصة الطماطم بخلط الطماطم المهروسة مع الملح والفلفل.",
+            "توزيع الصلصة على العجينة.",
+            "إضافة شرائح جبنة الموزاريلا وأوراق الريحان.",
+            "خبز البيتزا في فرن محمى حتى تذوب الجبنة.",
+            "رش زيت الزيتون وقدمها ساخنة."
+        ]
+    },
+    {
+        "id": "17",
+        "name": "كاري الدجاج الهندي",
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAN1JT2D0AT5zQ8IcBuHzlFvvxukKucckCCxDG-B81nwwvtIVcuQWpnALGwmAH4iyShhSCLI3M_Y1AYfcB4-nJ3bWuMXPs1_Lt0kmz2GCBfTBGd2QYwHDoqOpM_jXf5Fms49KT4MLAQXPhuthx5x12OsHeUKW69YQr8wjV5t54rAip21HFO4GBTLIUE_Q/w640-h366-rw/1.jfif",
+        "description": "طبق هندي غني بالنكهات مع الدجاج، الطماطم، ومزيج من التوابل العطرية.",
+        "time": 50,
+        "type": "dinner",
+        "cuisine": "indian",
+        "difficulty": "medium",
+        "rating": "4.8",
+        "mood": ["rich", "comfort"],
+        "ingredients": [
+            "دجاج",
+            "طماطم",
+            "بصل",
+            "ثوم",
+            "زنجبيل",
+            "كريمة",
+            "كاري",
+            "كركم",
+            "كمون",
+            "زيت",
+            "ملح"
+        ],
+        "steps": [
+            "تحمير البصل والثوم والزنجبيل في الزيت.",
+            "إضافة الدجاج وطهيه حتى يتحمر.",
+            "إضافة الطماطم المهروسة والتوابل.",
+            "طهي المزيج على نار هادئة حتى ينضج الدجاج.",
+            "إضافة الكريمة وخلطها جيدًا.",
+            "تقديمه مع الأرز أو خبز النان."
+        ]
+    },
+    {
+        "id": "18",
+        "name": "سلطة سيزر",
+        "image": "https://png.pngtree.com/thumb_back/fh260/background/20230516/pngtree-caesar-salad-bowl-on-black-background-image_2548286.jpg",
+        "description": "سلطة كلاسيكية مع الخس، الخبز المحمص، جبنة البارميزان، وصلصة السيزر الكريمية.",
+        "time": 15,
+        "type": "lunch",
+        "cuisine": "international",
+        "difficulty": "easy",
+        "rating": "4.5",
+        "mood": ["light", "healthy"],
+        "ingredients": [
+            "خس",
+            "خبز",
+            "جبنة بارميزان",
+            "مايونيز",
+            "ثوم",
+            "ليمون",
+            "زيت زيتون",
+            "ملح",
+            "فلفل"
+        ],
+        "steps": [
+            "تحميص مكعبات الخبز في الفرن مع زيت الزيتون.",
+            "تحضير صلصة السيزر بخلط المايونيز مع الثوم وعصير الليمون والملح.",
+            "تقطيع الخس ووضعه في وعاء.",
+            "إضافة الخبز المحمص وجبنة البارميزان المبشورة.",
+            "صب الصلصة وخلط المكونات جيدًا."
+        ]
+    },
+    {
+        "id": "19",
+        "name": "سمك مشوي بالليمون",
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhueCHfe8YdYtEwhVu368IJDzG0hBK5ACfvapqPKxWThzaI2TVpPJ8B3nWyLm7ZZlQ4l4uMTvV5jZ5L5iMGfS9vloE9RllxciAn7pZ-nHt9T7jUoNX9M67RdU3kfCwlXAozoD0t-O-Xpu3HqG-3dGjl1bZqS7_5NoWHJdjjGaek8-ETHjEGALgCfXbqG8U/w1200-h630-p-k-no-nu/4.jfif",
+        "description": "سمك مشوي مع تتبيلة الليمون والأعشاب، مثالي لعشاء صحي وخفيف.",
+        "time": 25,
+        "type": "dinner",
+        "cuisine": "international",
+        "difficulty": "easy",
+        "rating": "4.6",
+        "mood": ["healthy", "light"],
+        "ingredients": [
+            "سمك فيليه",
+            "ليمون",
+            "ثوم",
+            "زيت زيتون",
+            "بقدونس",
+            "ملح",
+            "فلفل",
+            "زعتر"
+        ],
+        "steps": [
+            "تتبيل السمك بالليمون، الثوم، زيت الزيتون، والتوابل.",
+            "ترك السمك في التتبيلة لمدة 15 دقيقة.",
+            "شوي السمك في الفرن أو على الشواية حتى ينضج.",
+            "تزيينه بالبقدونس وقدمه ساخنًا."
+        ]
+    },
+    {
+        "id": "20",
+        "name": "كسكس بالخضار",
+        "image": "https://magharibabilahodoud.ma/wp-content/uploads/2025/04/i203988-couscous-marocain-facile.jpg",
+        "description": "طبق مغربي تقليدي من الكسكس مع الخضار المشوية والمرق.",
+        "time": 45,
+        "type": "lunch",
+        "cuisine": "moroccan",
+        "difficulty": "medium",
+        "rating": "4.7",
+        "mood": ["healthy", "comfort"],
+        "ingredients": [
+            "كسكس",
+            "جزر",
+            "كوسا",
+            "بصل",
+            "طماطم",
+            "حمص",
+            "زيت زيتون",
+            "ملح",
+            "فلفل",
+            "زعفران"
+        ],
+        "steps": [
+            "طهي الكسكس حسب التعليمات على العبوة.",
+            "طهي الخضار في قدر مع الطماطم والتوابل.",
+            "إضافة الحمص إلى المرق وطهيه حتى ينضج.",
+            "تقديم الكسكس مع الخضار والمرق."
+        ]
+    },
+    {
+        "id": "21",
+        "name": "تارت الفاكهة",
+        "image": "https://img.youm7.com/ArticleImgs/2018/1/12/62450-%D8%AA%D8%A7%D8%B1%D8%AA-%D9%81%D9%88%D8%A7%D9%83%D9%87.jpg",
+        "description": "حلوى فرنسية من العجينة المقرمشة المحشوة بالكريمة والفواكه الطازجة.",
+        "time": 60,
+        "type": "dessert",
+        "cuisine": "french",
+        "difficulty": "hard",
+        "rating": "4.8",
+        "mood": ["fancy", "light"],
+        "ingredients": [
+            "دقيق",
+            "زبدة",
+            "سكر",
+            "بيض",
+            "كريمة",
+            "فانيليا",
+            "فراولة",
+            "كيوي",
+            "مانجو"
+        ],
+        "steps": [
+            "تحضير العجينة بخلط الدقيق مع الزبدة والبيض والسكر.",
+            "فرد العجينة في قالب وخبزها حتى تتحمر.",
+            "تحضير الكريمة بخلط الكريمة مع السكر والفانيليا.",
+            "توزيع الكريمة على العجينة المخبوزة.",
+            "تزيين التارت بالفواكه الطازجة."
+        ]
+    },
+    {
+    "id": "22",
+    "name": "سوشي رول",
+    "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/f1/86/12/xl.jpg?w=900&h=500&s=1",
+    "description": "سوشي ياباني تقليدي مع الأرز، السمك، والخضار، ملفوف في أعشاب بحرية.",
+    "time": 25,
+    "type": "dinner",
+    "cuisine": "japanese",
+    "difficulty": "medium",
+    "rating": "4.9",
+    "mood": ["fancy", "healthy"],
+    "ingredients": [
+        "أرز سوشي",
+        "سمك السلمون",
+        "أفوكادو",
+        "خيار",
+        "نوري (أعشاب بحرية)",
+        "خل الأرز",
+        "سكر",
+        "ملح",
+        "صلصة الصويا"
+    ],
+    "steps": [
+        "طهي الأرز وتتبيله بخل الأرز والسكر والملح.",
+        "تقطيع السمك والخضار إلى شرائح رفيعة.",
+        "وضع النوري على حصيرة السوشي وتوزيع الأرز بالتساوي.",
+        "إضافة السمك والخضار في المنتصف.",
+        "لف السوشي بإحكام باستخدام الحصيرة.",
+        "تقطيع السوشي إلى قطع متساوية وتقديمه مع صلصة الصويا."
+    ]
+},
+                {
+                    "id": "23",
+                    "name": "تاكو اللحم",
+                    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxvnRLgBTrL5HzVlU2pB94g7PfR2YLG8bA4w&s",
+                    "description": "تاكو مكسيكي شهي مع اللحم المفروم، الخضار، والصلصة الحارة.",
+                    "time": 20,
+                    "type": "dinner",
+                    "cuisine": "mexican",
+                    "difficulty": "easy",
+                    "rating": "4.6",
+                    "mood": ["comfort", "cheap"],
+                    "ingredients": [
+                        "تورتيلا",
+                        "لحم مفروم",
+                        "بصل",
+                        "طماطم",
+                        "خس",
+                        "جبنة شيدر",
+                        "كمون",
+                        "فلفل حار",
+                        "زيت",
+                        "ملح"
+                    ],
+                    "steps": [
+                        "طهي اللحم المفروم مع البصل والتوابل حتى ينضج.",
+                        "تقطيع الخضار إلى قطع صغيرة.",
+                        "تسخين التورتيلا في مقلاة.",
+                        "حشو التورتيلا باللحم، الخضار، والجبنة.",
+                        "تقديم التاكو مع الصلصة الحارة."
+                    ]
+                },
+                {
+                    "id": "24",
+                    "name": "بريان Kernals",
+                    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFBr8wQ_u-alYe-ekcITj6WAnO-aDazpMeow&s",
+                    "description": "حلوى فرنسية مقرمشة محشوة بكريمة اللوز.",
+                    "time": 50,
+                    "type": "dessert",
+                    "cuisine": "french",
+                    "difficulty": "hard",
+                    "rating": "4.8",
+                    "mood": ["fancy", "rich"],
+                    "ingredients": [
+                        "دقيق",
+                        "زبدة",
+                        "سكر",
+                        "لوز مطحون",
+                        "كريمة",
+                        "بيض",
+                        "فانيليا",
+                        "ملح"
+                    ],
+                    "steps": [
+                        "تحضير العجينة بخلط الدقيق والزبدة والسكر والملح.",
+                        "فرد العجينة وتقطيعها إلى دوائر.",
+                        "خبز العجينة حتى تصبح ذهبية ومقرمشة.",
+                        "تحضير كريمة اللوز بخلط اللوز المطحون مع الكريمة والسكر.",
+                        "حشو العجينة بالكريمة وتغطيتها بطبقة أخرى من العجينة.",
+                        "تبريد الكرنالس قبل التقديم."
+                    ]
+                },
+                {
+                    "id": "25",
+                    "name": "راتاتوي",
+                    "image": "https://png.pngtree.com/thumb_back/fh260/background/20241002/pngtree-ratatouille-in-black-dish-image_16305902.jpg",
+                    "description": "طبق فرنسي من الخضار المشوية مع صلصة الطماطم.",
+                    "time": 40,
+                    "type": "lunch",
+                    "cuisine": "french",
+                    "difficulty": "medium",
+                    "rating": "4.5",
+                    "mood": ["healthy", "light"],
+                    "ingredients": [
+                        "باذنجان",
+                        "كوسا",
+                        "فلفل أحمر",
+                        "طماطم",
+                        "بصل",
+                        "ثوم",
+                        "زيت زيتون",
+                        "ملح",
+                        "فلفل",
+                        "ريحان"
+                    ],
+                    "steps": [
+                        "تقطيع الخضار إلى شرائح متساوية.",
+                        "شوي الخضار في الفرن مع زيت الزيتون والتوابل.",
+                        "تحضير صلصة الطماطم بطهي الطماطم مع البصل والثوم.",
+                        "رص الخضار في صينية بشكل دائري.",
+                        "صب صلصة الطماطم فوق الخضار.",
+                        "خبز الراتاتوي حتى تنضج الخضار."
+                    ]
+                },
+                {
+                    "id": "26",
+                    "name": "تشيز كيك",
+                    "image": "https://cdn.salla.sa/bKWBK/abc9bf47-0c04-4bba-b796-f674cd9db198-1000x551.1811023622-DWU7Rs4nEqXHfM6W6ookudUYdsCXNkzoY5EdAjsy.jpg",
+                    "description": "حلوى أمريكية كريمية مع قاعدة البسكويت وطبقة الفراولة.",
+                    "time": 60,
+                    "type": "dessert",
+                    "cuisine": "american",
+                    "difficulty": "medium",
+                    "rating": "4.9",
+                    "mood": ["rich", "fancy"],
+                    "ingredients": [
+                        "بسكويت مطحون",
+                        "زبدة",
+                        "جبنة كريمية",
+                        "سكر",
+                        "بيض",
+                        "كريمة حامضة",
+                        "فانيليا",
+                        "فراولة",
+                        "جيلاتين"
+                    ],
+                    "steps": [
+                        "تحضير القاعدة بخلط البسكويت المطحون مع الزبدة وخبزها.",
+                        "خلط الجبنة الكريمية مع السكر والبيض والفانيليا.",
+                        "إضافة الكريمة الحامضة إلى الخليط.",
+                        "صب الخليط فوق القاعدة وخبزه في الفرن.",
+                        "تحضير طبقة الفراولة بخلط الفراولة مع الجيلاتين.",
+                        "توزيع طبقة الفراولة فوق التشيز كيك وتبريده."
+                    ]
+                },
+                {
+                    "id": "27",
+                    "name": "باد تاي",
+                    "image": "https://cdn.arabsstock.com/uploads/images/219798/delicious-pad-thai-with-shrimp-thumbnail-219798.webp",
+                    "description": "طبق تايلاندي من النودلز المقلية مع الدجاج، البيض، والفول السوداني.",
+                    "time": 25,
+                    "type": "dinner",
+                    "cuisine": "thai",
+                    "difficulty": "medium",
+                    "rating": "4.7",
+                    "mood": ["comfort", "rich"],
+                    "ingredients": [
+                        "نودلز الأرز",
+                        "دجاج",
+                        "بيض",
+                        "فول سوداني",
+                        "بصل أخضر",
+                        "ثوم",
+                        "صلصة السمك",
+                        "سكر",
+                        "عصير الليمون",
+                        "زيت"
+                    ],
+                    "steps": [
+                        "نقع النودلز في الماء الساخن حتى تصبح طرية.",
+                        "قلي الثوم والدجاج في الزيت حتى ينضج.",
+                        "إضافة البيض وخلطه حتى ينضج.",
+                        "إضافة النودلز وصلصة السمك والسكر وعصير الليمون.",
+                        "خلط المكونات مع الفول السوداني والبصل الأخضر.",
+                        "تقديم الطبق ساخنًا."
+                    ]
+                },
+                {
+                    "id": "28",
+                    "name": "لازانيا",
+                    "image": "https://www.lg.com/ae_ar/images/recipes/EUROPEAN/EUROPEAN_Lasagna.jpg",
+                    "description": "طبق إيطالي شهي من طبقات المكرونة، اللحم، والجبنة.",
+                    "time": 70,
+                    "type": "dinner",
+                    "cuisine": "italian",
+                    "difficulty": "hard",
+                    "rating": "4.8",
+                    "mood": ["rich", "comfort"],
+                    "ingredients": [
+                        "شرائح لازانيا",
+                        "لحم مفروم",
+                        "طماطم",
+                        "بصل",
+                        "ثوم",
+                        "جبنة موزاريلا",
+                        "جبنة بارميزان",
+                        "زيت زيتون",
+                        "ملح",
+                        "فلفل"
+                    ],
+                    "steps": [
+                        "طهي اللحم المفروم مع البصل والثوم والطماطم.",
+                        "سلق شرائح اللازانيا إذا لزم الأمر.",
+                        "رص طبقات من صلصة اللحم، اللازانيا، والجبنة في صينية.",
+                        "تكرار الطبقات حتى تمتلئ الصينية.",
+                        "خبز اللازانيا في الفرن حتى تذوب الجبنة.",
+                        "تقديمها ساخنة."
+                    ]
+                },
+                {
+                    "id": "29",
+                    "name": "سموثي الفواكه",
+                    "image": "https://dnc-factory.com/wp-content/uploads/2023/02/Delicious-Fruit-Juices-Orange-Kiwi-and-Strawberry.jpg",
+                    "description": "مشروب منعش وصحي من الفواكه المختلفة مع اللبن.",
+                    "time": 10,
+                    "type": "breakfast",
+                    "cuisine": "international",
+                    "difficulty": "easy",
+                    "rating": "4.5",
+                    "mood": ["healthy", "light"],
+                    "ingredients": [
+                        "فراولة",
+                        "موز",
+                        "مانجو",
+                        "لبن",
+                        "عسل",
+                        "ثلج"
+                    ],
+                    "steps": [
+                        "تقطيع الفواكه إلى قطع صغيرة.",
+                        "وضع الفواكه، اللبن، العسل، والثلج في الخلاط.",
+                        "خلط المكونات حتى تصبح ناعمة.",
+                        "صب السموثي في أكواب وقدمه باردًا."
+                    ]
+                },
+                {
+                    "id": "30",
+                    "name": "دجاج تكا ماسالا",
+                    "image": "https://www.maggiarabia.com/sites/default/files/styles/srh_recipes/public/srh_recipes/ba8db18d6d922eba2475800a64dbbf08.jpg?h=4f5b30f1&itok=BYoSEtlc",
+                    "description": "طبق هندي شهير من الدجاج المتبل بصلصة الطماطم الكريمية.",
+                    "time": 45,
+                    "type": "dinner",
+                    "cuisine": "indian",
+                    "difficulty": "medium",
+                    "rating": "4.9",
+                    "mood": ["rich", "comfort"],
+                    "ingredients": [
+                        "دجاج",
+                        "لبن",
+                        "طماطم",
+                        "بصل",
+                        "ثوم",
+                        "زنجبيل",
+                        "كريمة",
+                        "بهارات تكا ماسالا",
+                        "زيت",
+                        "ملح"
+                    ],
+                    "steps": [
+                        "تتبيل الدجاج باللبن وبهارات التكا ماسالا لمدة ساعة.",
+                        "شوي الدجاج في الفرن حتى ينضج.",
+                        "تحضير الصلصة بطهي البصل والثوم والزنجبيل مع الطماطم.",
+                        "إضافة الكريمة والدجاج إلى الصلصة.",
+                        "طهي الطبق على نار هادئة حتى تمتزج النكهات.",
+                        "تقديمه مع الأرز أو خبز النان."
+                    ]
+                },
+                {
+                    "id": "31",
+                    "name": "فطيرة التفاح",
+                    "image": "https://cdn.arabsstock.com/uploads/images/305651/delicious-fast-food-recipes-fresh-thumbnail-305651.webp",
+                    "description": "حلوى أمريكية كلاسيكية من التفاح المتبل داخل عجينة مقرمشة.",
+                    "time": 60,
+                    "type": "dessert",
+                    "cuisine": "american",
+                    "difficulty": "hard",
+                    "rating": "4.7",
+                    "mood": ["comfort", "fancy"],
+                    "ingredients": [
+                        "دقيق",
+                        "زبدة",
+                        "تفاح",
+                        "سكر",
+                        "قرفة",
+                        "جوزة الطيب",
+                        "ليمون",
+                        "ملح"
+                    ],
+                    "steps": [
+                        "تحضير العجينة بخلط الدقيق والزبدة والملح.",
+                        "تقطيع التفاح وخلطه مع السكر والقرفة وعصير الليمون.",
+                        "فرد نصف العجينة في صينية.",
+                        "إضافة حشوة التفاح فوق العجينة.",
+                        "تغطية الحشوة بالنصف الآخر من العجينة.",
+                        "خبز الفطيرة حتى تصبح ذهبية."
+                    ]
+                },
+                {
+                    "id": "32",
+                    "name": "بيف ستروغانوف",
+                    "image": "https://www.lg.com/ae_ar/images/microsite/cookbook-beef-stroganoff/beef-stroganoff_01-KV_M.jpg",
+                    "description": "طبق روسي كريمي من شرائح اللحم مع صلصة الفطر.",
+                    "time": 40,
+                    "type": "dinner",
+                    "cuisine": "russian",
+                    "difficulty": "medium",
+                    "rating": "4.6",
+                    "mood": ["rich", "comfort"],
+                    "ingredients": [
+                        "لحم بقري",
+                        "فطر",
+                        "بصل",
+                        "ثوم",
+                        "كريمة حامضة",
+                        "مرق لحم",
+                        "دقيق",
+                        "زيت",
+                        "ملح",
+                        "فلفل"
+                    ],
+                    "steps": [
+                        "تقطيع اللحم إلى شرائح رفيعة وتحميره في الزيت.",
+                        "طهي الفطر والبصل والثوم حتى يلين.",
+                        "إضافة الدقيق ومرق اللحم لتحضير الصلصة.",
+                        "إضافة الكريمة الحامضة واللحم إلى الصلصة.",
+                        "طهي الطبق حتى تتكثف الصلصة.",
+                        "تقديمه مع النودلز أو الأرز."
+                    ]
+                },
+                {
+                    "id": "33",
+                    "name": "كيشي السبانخ",
+                    "image": "https://png.pngtree.com/thumb_back/fh260/background/20220608/pngtree-spinach-quiche-and-vegetables-with-melted-cheese-vegetarian-quiche-snack-photo-image_31200048.jpg",
+                    "description": "فطيرة فرنسية مالحة محشوة بالسبانخ والجبنة.",
+                    "time": 50,
+                    "type": "breakfast",
+                    "cuisine": "french",
+                    "difficulty": "medium",
+                    "rating": "4.5",
+                    "mood": ["healthy", "fancy"],
+                    "ingredients": [
+                        "دقيق",
+                        "زبدة",
+                        "سبانخ",
+                        "جبنة شيدر",
+                        "بيض",
+                        "كريمة",
+                        "ملح",
+                        "فلفل"
+                    ],
+                    "steps": [
+                        "تحضير العجينة بخلط الدقيق والزبدة والملح.",
+                        "فرد العجينة في صينية وخبزها نصف خبزة.",
+                        "طهي السبانخ حتى تذبل وتصفيتها.",
+                        "خلط السبانخ مع البيض والكريمة والجبنة.",
+                        "صب الخليط فوق العجينة.",
+                        "خبز الكيشي حتى ينضج."
+                    ]
+                },
+                {
+                    "id": "34",
+                    "name": "شوربة اليقطين",
+                    "image": "https://cdn.arabsstock.com/uploads/images/226749/a-bowl-of-creamy-pumpkin-thumbnail-226749.webp",
+                    "description": "شوربة خريفية دافئة من اليقطين مع الكريمة والتوابل.",
+                    "time": 35,
+                    "type": "dinner",
+                    "cuisine": "international",
+                    "difficulty": "easy",
+                    "rating": "4.6",
+                    "mood": ["healthy", "comfort"],
+                    "ingredients": [
+                        "يقطين",
+                        "بصل",
+                        "ثوم",
+                        "مرق خضار",
+                        "كريمة",
+                        "قرفة",
+                        "جوزة الطيب",
+                        "زيت زيتون",
+                        "ملح",
+                        "فلفل"
+                    ],
+                    "steps": [
+                        "تقطيع اليقطين وطهيه مع البصل والثوم في الزيت.",
+                        "إضافة مرق الخضار والتوابل وطهيها حتى ينضج اليقطين.",
+                        "خلط الشوربة في الخلاط حتى تصبح ناعمة.",
+                        "إضافة الكريمة وتسخين الشوربة.",
+                        "تقديمها ساخنة مع الخبز المحمص."
+                    ]
+                },
+                {
+                    "id": "35",
+                    "name": "براونيز الشوكولاتة",
+                    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAFeZvMr5tnHtzxJle_93-Fg6BX4Jko8jW-Q&s",
+                    "description": "حلوى أمريكية غنية بالشوكولاتة، طرية من الداخل ومقرمشة من الخارج.",
+                    "time": 40,
+                    "type": "dessert",
+                    "cuisine": "american",
+                    "difficulty": "medium",
+                    "rating": "4.8",
+                    "mood": ["rich", "comfort"],
+                    "ingredients": [
+                        "شوكولاتة داكنة",
+                        "زبدة",
+                        "سكر",
+                        "بيض",
+                        "دقيق",
+                        "فانيليا",
+                        "ملح",
+                        "جوز"
+                    ],
+                    "steps": [
+                        "إذابة الشوكولاتة والزبدة معًا.",
+                        "خلط السكر والبيض والفانيليا حتى يصبح المزيج كريميًا.",
+                        "إضافة خليط الشوكولاتة إلى خليط البيض.",
+                        "إضافة الدقيق والملح والجوز وخلطهم برفق.",
+                        "صب الخليط في صينية وخبزه في الفرن.",
+                        "تبريد البراونيز قبل التقطيع."
+                    ]
+                },
+            ];
+            
+            // Initialize with some random recipes
+            searchRecipes({ type: 'random' });
+        });
+    </script>
+</body>
+</html>
